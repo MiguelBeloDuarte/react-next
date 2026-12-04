@@ -1,37 +1,45 @@
-# Lab 9 — App em React & Next.js
+# Labs 9 e 10 — App em React & Next.js
 
-Primeira aplicação em React e Next.js da unidade curricular Desenvolvimento de Interfaces Web (DIW 26/27), Universidade Lusófona.
+Aplicação em React e Next.js da unidade curricular Desenvolvimento de Interfaces Web (DIW 26/27), Universidade Lusófona.
 
 **App no Vercel:** [react-next-ashen.vercel.app](https://react-next-ashen.vercel.app/)
 
 ## Páginas
 
-| Rota               | Conteúdo                                                                                  |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| `/`                | Introdução e componente `MagiaDoJSX` (variáveis com JSX e com string)                     |
-| `/sobre`           | Desenvolvimento web moderno                                                               |
-| `/caracteristicas` | Lista feita com `map` a partir de um array; clicar numa característica destaca-a          |
-| `/tecnologias`     | Cartões gerados a partir de `app/data/tecnologias.json`, com logótipo, descrição e rating |
+| Rota                | Lab | Conteúdo                                                                               |
+| ------------------- | --- | -------------------------------------------------------------------------------------- |
+| `/`                 | 9   | Introdução e componente `MagiaDoJSX` (variáveis com JSX e com string)                  |
+| `/sobre`            | 9   | Desenvolvimento web moderno                                                            |
+| `/caracteristicas`  | 9   | Lista feita com `map` a partir de um array; clicar numa característica destaca-a       |
+| `/tecnologias`      | 9   | Cartões gerados a partir de `app/data/tecnologias.json`, com likes por tecnologia      |
+| `/tecnologias/[id]` | 10  | Detalhe de uma tecnologia (rota dinâmica com `useParams`)                              |
+| `/contador`         | 10  | Contador de 0 a 10 com cores, histórico e `localStorage`                               |
+| `/input`            | 10  | Eco de um input, seletor de tecnologias e lista de tarefas (adicionar, editar, apagar) |
+| `/produtos`         | 10  | Produtos da API DEISIshop com `useSWR`                                                 |
+| `/produtos/[id]`    | 10  | Detalhe de um produto                                                                  |
+| `/categorias`       | 10  | Categorias da DEISIshop, com a imagem de um produto de cada                            |
+| `/categorias/[id]`  | 10  | Produtos de uma categoria (`/products?category_id=`)                                   |
 
-Todas as páginas têm um botão de likes (`LikesButton`) com a sua própria contagem guardada no `localStorage`.
+O footer mostra um relógio (`Relogio`) atualizado a cada segundo.
 
 ## Estrutura
 
 ```
 app/
-  layout.tsx              moldura: Header, main ({children}) e footer com o ano atual
-  page.tsx                rota /
-  sobre/page.tsx          rota /sobre
-  caracteristicas/page.tsx
-  tecnologias/page.tsx
-  data/tecnologias.json   dados das tecnologias
+  layout.tsx                Header, main ({children}) e footer com Relogio e o ano atual
+  page.tsx, sobre/, caracteristicas/, contador/, input/
+  tecnologias/              lista e [id]/ (detalhe)
+  produtos/                 lista e [id]/ (detalhe)
+  categorias/               lista e [id]/ (produtos da categoria)
+  data/tecnologias.json
 components/
-  Header/                 título e menu de navegação (Link)
-  MagiaDoJSX/
-  TecnologiaCard/         cartão de uma tecnologia (Image)
-  LikesButton/            useState + useEffect + localStorage, com a prop storageKey
-models/interfaces.ts      interface Tecnologia
-public/tecnologias/       logótipos SVG
+  Header, MagiaDoJSX, LikesButton
+  TecnologiaCard, TecnologiaDetailsCard, ContadorPersonalizado (likes por título)
+  Contador, InputEcho, SeletorTecno, Tarefas, Relogio
+  ProdutoCard, EstadoPedido (a carregar / erro / vazio)
+lib/deisishop.ts            URL da API, fetcher do useSWR e funções para imagens e preços
+models/interfaces.ts        Tecnologia, Produto, Rating, Categoria
+public/tecnologias/         logótipos SVG
 ```
 
 ## Correr localmente
@@ -46,4 +54,7 @@ Abrir [http://localhost:3000](http://localhost:3000).
 ## Notas
 
 - O `create-next-app` atual (Next 16.5) liga `cacheComponents` no `next.config.ts`. Essa opção foi desligada porque faz falhar o build com o `new Date()` do footer, tal como é feito nas aulas.
+- As imagens da API são autorizadas com `images.remotePatterns` no `next.config.ts` (o `images.domains` dos slides está obsoleto desde o Next 14).
+- O `localStorage` só existe no browser, por isso é lido num `useEffect` e não no valor inicial do `useState` (a página também é gerada no servidor).
+- O `vercel.json` indica ao Vercel que o projeto é Next.js (o projeto foi importado com o repositório ainda vazio e tinha ficado como site estático).
 - Logótipos das tecnologias: [Simple Icons](https://simpleicons.org) (licença CC0).
