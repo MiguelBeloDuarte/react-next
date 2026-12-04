@@ -1,11 +1,17 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Tecnologia } from "@/models/interfaces";
+import ContadorPersonalizado from "@/components/ContadorPersonalizado/ContadorPersonalizado";
 
 interface TecnologiaCardProps {
   tecnologia: Tecnologia;
+  index: number; // posição no array: usada na rota dinâmica /tecnologias/[id]
 }
 
-export default function TecnologiaCard({ tecnologia }: TecnologiaCardProps) {
+export default function TecnologiaCard({
+  tecnologia,
+  index,
+}: TecnologiaCardProps) {
   //
   // C. Transformação de dados
   const estrelas =
@@ -42,6 +48,16 @@ export default function TecnologiaCard({ tecnologia }: TecnologiaCardProps) {
           Favorita
         </span>
       )}
+
+      <div className="flex items-center gap-3 mt-1">
+        <ContadorPersonalizado title={tecnologia.title} />
+        <Link
+          href={`/tecnologias/${index}`}
+          className="text-sm text-blue-700 hover:underline"
+        >
+          Ver detalhes
+        </Link>
+      </div>
     </article>
   );
 }
