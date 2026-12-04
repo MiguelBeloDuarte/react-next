@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lab 9 | React & Next.js",
-  description: "Primeira app em React e Next.js — DIW 26/27",
+  title: "React & Next.js | DIW 26/27",
+  description: "Labs 9 e 10 de Desenvolvimento de Interfaces Web: app em React e Next.js",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
