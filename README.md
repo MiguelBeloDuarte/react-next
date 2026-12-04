@@ -2,7 +2,7 @@
 
 Primeira aplicação em React e Next.js da unidade curricular Desenvolvimento de Interfaces Web (DIW 26/27), Universidade Lusófona.
 
-**App no Vercel:** _(colar aqui o link depois do deploy)_
+**App no Vercel:** [react-next-ashen.vercel.app](https://react-next-ashen.vercel.app/)
 
 ## Páginas
 
