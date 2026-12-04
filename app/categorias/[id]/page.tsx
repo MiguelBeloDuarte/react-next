@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import useSWR from "swr";
-import { Categoria, Produto } from "@/models/interfaces";
+import { Categoria, Product } from "@/models/interfaces";
 import { API_URL, fetcher } from "@/lib/deisishop";
 import ProdutoCard from "@/components/ProdutoCard/ProdutoCard";
 import EstadoPedido from "@/components/EstadoPedido/EstadoPedido";
@@ -16,7 +16,7 @@ export default function CategoriaPage() {
   //
   // B. Fetch de dados
   // a API filtra os produtos por categoria com ?category_id=
-  const { data, error, isLoading } = useSWR<Produto[]>(
+  const { data, error, isLoading } = useSWR<Product[]>(
     `${API_URL}/products?category_id=${params.id}`,
     fetcher,
   );
@@ -54,7 +54,7 @@ export default function CategoriaPage() {
       ) : (
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
           {data.map((produto) => (
-            <ProdutoCard key={produto.id} produto={produto} />
+            <ProdutoCard key={produto.id} product={produto} />
           ))}
         </section>
       )}

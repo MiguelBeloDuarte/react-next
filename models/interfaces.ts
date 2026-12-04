@@ -14,7 +14,7 @@ export interface Rating {
   count: number;
 }
 
-export interface Produto {
+export interface Product {
   id: number;
   title: string;
   price: string; // a API envia o preço como texto, por exemplo "22.50"
@@ -22,6 +22,14 @@ export interface Produto {
   category: string; // nome da categoria, por exemplo "Canecas"
   image: string; // caminho relativo, por exemplo /media/produto_imagens/...
   rating: Rating;
+}
+
+// API DEISIshop: resposta de POST /buy (status 200)
+export interface BuyResponse {
+  totalCost: string; // total já com descontos, como texto
+  reference: string; // referência de pagamento
+  message: string;
+  error: string;
 }
 
 // API DEISIshop: GET /categories

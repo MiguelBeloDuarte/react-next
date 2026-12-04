@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import useSWR from "swr";
-import { Categoria, Produto } from "@/models/interfaces";
+import { Categoria, Product } from "@/models/interfaces";
 import { API_URL, fetcher, imagemProduto } from "@/lib/deisishop";
 import EstadoPedido from "@/components/EstadoPedido/EstadoPedido";
 
@@ -16,7 +16,7 @@ export default function CategoriasPage() {
     isLoading,
   } = useSWR<Categoria[]>(`${API_URL}/categories`, fetcher);
   // os produtos dão a imagem e o número de produtos de cada categoria
-  const { data: produtos } = useSWR<Produto[]>(`${API_URL}/products`, fetcher);
+  const { data: produtos } = useSWR<Product[]>(`${API_URL}/products`, fetcher);
 
   //
   // D. Funções utilitárias
